@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Dr. Khushi 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    text-align: center;
+    width: 340px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    position: relative;
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.question {
+    font-size: 26px;
+    margin: 10px 0;
+    min-height: 34px;
+}
+
+.message {
+    font-size: 14px;
+    color: #ff4d6d;
+    min-height: 22px;
+    margin-bottom: 12px;
+}
+
+img {
+    width: 190px;
+    margin-bottom: 10px;
+    pointer-events: none;
+}
+
+.buttons {
+    position: relative;
+    height: 90px;
+}
+
+button {
+    position: absolute;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 26px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+    left: 38%;
+}
+
+#yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 25px rgba(255,77,109,0.6);
+}
+
+#no {
+    background: #adb5bd;
+    color: white;
+    left: 5%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Hey Dr. Khushi 👩‍⚕️💖</h1>
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    <div class="question" id="typing"></div>
+    <div class="message" id="msg"></div>
+
+    <div class="buttons">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+</div>
+
+<script>
+// Typing effect
+const text = "Do you love me? 💘";
+let i = 0;
+const typing = document.getElementById("typing");
+function typeEffect() {
+    if (i < text.length) {
+        typing.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 80);
+    }
+}
+typeEffect();
+
+// Flirting messages
+const messages = [
+    "🥺 Dr. Khushi, doctors heal hearts… heal mine too?",
+    "😌 Medically proven: YES increases happiness",
+    "💘 Side effects of YES: smiles, butterflies, me 😉",
+    "🩺 Diagnosis: You + Me = Perfect match",
+    "😍 You’re already smiling, I can feel it",
+    "💖 Destiny clearly prefers YES",
+    "😏 Playing hard to get, huh?",
+    "❤️ This NO button doesn’t deserve you",
+    "🫀 My heart skips beats for you",
+    "😇 Angels whispered: she’ll click YES",
+    "🔥 Warning: charm overload detected",
+    "💌 Just one YES… I promise to behave (mostly)"
+];
+
+let index = 0;
+const noBtn = document.getElementById("no");
+const msgBox = document.getElementById("msg");
+
+// Impossible NO button
+noBtn.addEventListener("mouseenter", () => {
+    noBtn.style.left = Math.random() * 220 + "px";
+    noBtn.style.top = Math.random() * 50 + "px";
+    msgBox.textContent = messages[index % messages.length];
+    index++;
+});
+
+// Click anywhere teasing
+document.addEventListener("click", (e) => {
+    if (e.target.id !== "yes" && e.target.id !== "no") {
+        msgBox.textContent = "😏 Trying to escape? Only YES works here.";
+    }
+});
+
+// YES button action
+document.getElementById("yes").addEventListener("click", () => {
+    document.body.innerHTML = `
+    <div style="
+        height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        flex-direction:column;
+        font-family:Poppins;
+        text-align:center;
+        background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+        padding:20px;
+    ">
+        <h1 style="font-size:38px;">💘 She said YES! 💘</h1>
+        <p style="font-size:22px;">Dr. Khushi, you are my Valentine forever 😍❤️</p>
+        <button onclick="share()" style="
+            margin-top:20px;
+            padding:12px 24px;
+            border:none;
+            border-radius:50px;
+            font-size:18px;
+            background:#25D366;
+            color:white;
+            cursor:pointer;
+        ">Share on WhatsApp 💬</button>
+    </div>`;
+    hearts();
+});
+
+// WhatsApp share
+function share() {
+    const text = "Dr. Khushi just said YES 💘🥰";
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`);
+}
+
+// Hearts rain
+function hearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.style.position = "fixed";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "-20px";
+        heart.style.fontSize = "24px";
+        heart.style.animation = "fall 3s linear";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+    }, 200);
+}
+
+// Animation style
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes fall {
+    to { transform: translateY(100vh); opacity: 0; }
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
